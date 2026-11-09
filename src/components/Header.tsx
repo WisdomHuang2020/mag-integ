@@ -1,4 +1,5 @@
 import { useState } from 'react'
+import ThemeSwitcher from './ThemeSwitcher'
 import { Link, useLocation } from 'react-router-dom'
 import { Blocks, BookOpen, Calculator, ExternalLink, FileText, Home, LineChart, Menu, X } from 'lucide-react'
 import BrandMark from './BrandMark'
@@ -51,6 +52,7 @@ export default function Header() {
               </Link>
             )
           })}
+          <ThemeSwitcher />
         </nav>
 
         <a

@@ -23,6 +23,21 @@
       href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap"
       rel="stylesheet"
     />
+    <!--
+      首屏防闪：body 渲染前把上次选的主题盖到 <html> 上。
+      规则必须与 src/components/ThemeSwitcher.tsx 的 isThemeId 一致：
+      ?theme= 优先 → localStorage['pk-theme'] → 非法值回落默认（深墨 teal）。
+    -->
+    <script>
+      (function () {
+        var IDS = ['dark-teal', 'blue', 'navy-tech', 'graphite', 'warm-paper', 'forest', 'indigo', 'sea-salt']
+        try {
+          var q = new URLSearchParams(location.search).get('theme')
+          var v = IDS.indexOf(q) >= 0 ? q : localStorage.getItem('pk-theme')
+          if (IDS.indexOf(v) >= 0) document.documentElement.dataset.theme = v
+        } catch (e) {}
+      })()
+    </script>
   </head>
   <body>
     <div id="root"></div>
