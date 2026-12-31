@@ -6,6 +6,8 @@ import Schemes from './pages/Schemes'
 import Derivations from './pages/Derivations'
 import Curves from './pages/Curves'
 import Report from './pages/Report'
+import Feedback from './pages/Feedback'
+import Admin from './pages/Admin'
 
 // 路由模式按托管环境选择，同一份构建产物适配两处（与站群 llc / ahb / ipfc 一致）：
 //  • 正式站（自有域名 mag-integ.power-knowledge.tech）由 nginx 提供 SPA 回退
@@ -35,6 +37,11 @@ export default function App() {
           <Route path="/derivations" element={<Derivations />} />
           <Route path="/curves" element={<Curves />} />
           <Route path="/report" element={<Report />} />
+          <Route path="/feedback" element={<Feedback />} />
+          {/* 后台不在导航中露出，仅通过直达 URL 访问。
+              真正的权限边界在服务端（/api/admin/* 校验会话），
+              前端隐藏路径不构成任何安全保护，只是不打扰普通读者。 */}
+          <Route path="/admin" element={<Admin />} />
           <Route path="*" element={<Navigate to="/" replace />} />
         </Routes>
       </Layout>

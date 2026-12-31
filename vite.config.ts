@@ -20,5 +20,17 @@ export default defineConfig({
   server: {
     port: 5199,
     host: '127.0.0.1',
+    proxy: {
+      // X-Site 是模拟 nginx 的行为：生产由 vhost 里的 `proxy_set_header X-Site mag-integ`
+      // 注入，本地没有 nginx，就由 dev/preview 的代理层补上同样的头。
+      // 不在后端做 Host 兜底 —— 那会让「站点归属由服务器配置决定」这条约束失守。
+      // 需要本机也跑着 feedback-api（127.0.0.1:8792）才能生效；没跑时 /api/* 会 502，
+      // 前端 feedbackApi 会给出「留言服务尚未就绪」的提示而不是静默空列表。
+      '/api': {
+        target: 'http://127.0.0.1:8792',
+        changeOrigin: false,
+        headers: { 'X-Site': 'mag-integ' },
+      },
+    },
   },
 })

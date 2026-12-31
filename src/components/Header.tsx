@@ -1,7 +1,7 @@
 import { useState } from 'react'
 import ThemeSwitcher from './ThemeSwitcher'
 import { Link, useLocation } from 'react-router-dom'
-import { Blocks, BookOpen, Calculator, ExternalLink, FileText, Home, LineChart, Menu, X } from 'lucide-react'
+import { Blocks, BookOpen, Calculator, ExternalLink, FileText, Home, LineChart, Menu, MessageSquare, X } from 'lucide-react'
 import BrandMark from './BrandMark'
 
 const navLinks = [
@@ -11,6 +11,8 @@ const navLinks = [
   { path: '/curves', label: '磁件特性', icon: LineChart },
   { path: '/derivations', label: '磁路模型', icon: BookOpen },
   { path: '/report', label: '设计报告', icon: FileText },
+  // 留言入口放在末位：读者发现问题时通常在读某一页，导航末位是"找话说"的自然位置。
+  { path: '/feedback', label: '留言', icon: MessageSquare },
 ]
 
 export default function Header() {
